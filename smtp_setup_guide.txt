@@ -1,0 +1,70 @@
+SMTP SETUP GUIDE FOR XAMPP - MedsAssist
+==========================================
+
+There are several ways to configure SMTP for XAMPP. Here are the best options:
+
+OPTION 1: Configure XAMPP's sendmail (Recommended for local testing)
+===================================================================
+
+1. Open XAMPP Control Panel
+2. Click "Config" next to Apache
+3. Select "PHP (php.ini)"
+4. Find the [mail function] section and update:
+
+[mail function]
+SMTP = smtp.gmail.com
+smtp_port = 587
+sendmail_from = your-email@gmail.com
+sendmail_path = "\"C:\xampp\sendmail\sendmail.exe\" -t"
+
+5. Save and close php.ini
+
+6. Open "C:\xampp\sendmail\sendmail.ini" and configure:
+
+[sendmail]
+smtp_server=smtp.gmail.com
+smtp_port=587
+error_logfile=error.log
+debug_logfile=debug.log
+auth_username=your-email@gmail.com
+auth_password=your-app-password
+force_sender=your-email@gmail.com
+
+7. Restart Apache
+
+OPTION 2: Use Gmail SMTP (Most Reliable)
+========================================
+
+1. Enable 2-Factor Authentication on your Gmail account
+2. Generate an App Password:
+   - Go to https://myaccount.google.com/security
+   - Click "2-Step Verification"
+   - Click "App passwords"
+   - Select "Mail" and "Windows Computer"
+   - Copy the 16-character password
+
+3. Update config/email_config.php with your Gmail credentials
+
+OPTION 3: Use a Free SMTP Service
+=================================
+
+Services like:
+- Gmail (recommended)
+- Outlook/Hotmail
+- SendGrid (free tier)
+- Mailgun (free tier)
+
+TESTING
+=======
+
+After configuration, test using the forgot password feature or run:
+php test_email.php
+
+TROUBLESHOOTING
+===============
+
+If emails don't send:
+1. Check XAMPP error logs
+2. Verify firewall isn't blocking port 587
+3. Ensure antivirus isn't blocking sendmail.exe
+4. Try using port 465 with SSL instead of 587 with TLS
